@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500" role="img" aria-labelledby="name description">
+  <title id="name">Характеристики четырёх ламп</title>
+  <desc id="description">Модель, второй проход. При смещениях от минус 21 до минус 9,76 В каждый из четырёх токов достигает 65 мА. Пунктир соединяет крайние точки VL1.</desc>
+  <rect width="1080" height="500" rx="20" fill="#15191F"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="36" y="52" font-size="30" fill="#FAF9F5" font-weight="bold">Характеристики четырёх ламп</text>
+    <text x="1044" y="51" font-size="16" fill="#ECCA92" font-weight="bold" text-anchor="end" letter-spacing="1.5">МОДЕЛЬ   /   ПРОХОД 2</text>
+    <path d="M36 77 L1044 77" stroke="#333B46" stroke-width="1.5"/>
+    <text x="36" y="108" font-size="18" fill="#BBC4CF">Катодный ток, мА</text>
+    <text x="417" y="480" font-size="18" fill="#BBC4CF" text-anchor="middle">Смещение сетки, В</text>
+    <path d="M770 100 L770 463" stroke="#333B46" stroke-width="1.5"/>
+    <path d="M120.96 124 L120.96 412" stroke="#333B46" stroke-width="1.1"/>
+    <text x="120.96" y="441" font-size="18" fill="#BBC4CF" text-anchor="middle">−21</text>
+    <path d="M225.75 124 L225.75 412" stroke="#333B46" stroke-width="1.1"/>
+    <text x="225.75" y="441" font-size="18" fill="#BBC4CF" text-anchor="middle">−19</text>
+    <path d="M330.55 124 L330.55 412" stroke="#333B46" stroke-width="1.1"/>
+    <text x="330.55" y="441" font-size="18" fill="#BBC4CF" text-anchor="middle">−17</text>
+    <path d="M435.34 124 L435.34 412" stroke="#333B46" stroke-width="1.1"/>
+    <text x="435.34" y="441" font-size="18" fill="#BBC4CF" text-anchor="middle">−15</text>
+    <path d="M540.13 124 L540.13 412" stroke="#333B46" stroke-width="1.1"/>
+    <text x="540.13" y="441" font-size="18" fill="#BBC4CF" text-anchor="middle">−13</text>
+    <path d="M644.93 124 L644.93 412" stroke="#333B46" stroke-width="1.1"/>
+    <text x="644.93" y="441" font-size="18" fill="#BBC4CF" text-anchor="middle">−11</text>
+    <path d="M697.32 124 L697.32 412" stroke="#333B46" stroke-width="1.1"/>
+    <text x="697.32" y="441" font-size="18" fill="#BBC4CF" text-anchor="middle">−10</text>
+    <path d="M100 412 L734 412" stroke="#333B46" stroke-width="1.2"/>
+    <text x="87" y="418" font-size="18" fill="#BBC4CF" text-anchor="end">0</text>
+    <path d="M100 369.01 L734 369.01" stroke="#333B46" stroke-width="1.2"/>
+    <text x="87" y="375.01" font-size="18" fill="#BBC4CF" text-anchor="end">10</text>
+    <path d="M100 326.03 L734 326.03" stroke="#333B46" stroke-width="1.2"/>
+    <text x="87" y="332.03" font-size="18" fill="#BBC4CF" text-anchor="end">20</text>
+    <path d="M100 274.45 L734 274.45" stroke="#97A9B6" stroke-width="1.2" stroke-dasharray="5 5"/>
+    <text x="87" y="280.45" font-size="18" fill="#FAF9F5" font-weight="bold" text-anchor="end">32</text>
+    <path d="M100 240.06 L734 240.06" stroke="#333B46" stroke-width="1.2"/>
+    <text x="87" y="246.06" font-size="18" fill="#BBC4CF" text-anchor="end">40</text>
+    <path d="M100 197.07 L734 197.07" stroke="#333B46" stroke-width="1.2"/>
+    <text x="87" y="203.07" font-size="18" fill="#BBC4CF" text-anchor="end">50</text>
+    <path d="M100 154.09 L734 154.09" stroke="#333B46" stroke-width="1.2"/>
+    <text x="87" y="160.09" font-size="18" fill="#BBC4CF" text-anchor="end">60</text>
+    <path d="M100 124 L100 412" stroke="#657181" stroke-width="1.4"/>
+    <path d="M100 412 L734 412" stroke="#657181" stroke-width="1.4"/>
+    <path d="M120.97 407.7 L676.01 132.6" stroke="#FAF9F5" stroke-width="2.2" stroke-dasharray="7 7"/>
+    <text x="800" y="119" font-size="16" fill="#ECCA92" font-weight="bold" letter-spacing="1.5">ТОЧКИ ОТКРЫТИЯ</text>
+    <text x="801" y="161" font-size="17" fill="#BBC4CF">Лампа</text>
+    <text x="951" y="161" font-size="17" fill="#BBC4CF" text-anchor="end">U1, В</text>
+    <text x="1045" y="161" font-size="17" fill="#BBC4CF" text-anchor="end">NL, %</text>
+    <polyline fill="none" stroke="#5BD9FF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="120.97,407.7 209.38,390.51 277.05,369.01 330.18,347.52 417.18,304.54 455.21,283.04 490.89,261.55 524.76,240.06 557.16,218.57 588.38,197.07 618.61,175.58 647.99,154.09 676.01,132.6"/>
+    <circle cx="120.97" cy="407.7" r="3.8" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="209.38" cy="390.51" r="3.8" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="277.05" cy="369.01" r="3.8" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="330.18" cy="347.52" r="3.8" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="417.18" cy="304.54" r="3.8" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="455.21" cy="283.04" r="3.8" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="490.89" cy="261.55" r="3.8" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="524.76" cy="240.06" r="3.8" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="557.16" cy="218.57" r="3.8" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="588.38" cy="197.07" r="3.8" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="618.61" cy="175.58" r="3.8" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="647.99" cy="154.09" r="3.8" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="676.01" cy="132.6" r="3.8" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <path d="M800 174 L1045 174" stroke="#333B46" stroke-width="1"/>
+    <path d="M802 194 L821 194" stroke="#5BD9FF" stroke-width="3.4"/>
+    <circle cx="811" cy="194" r="4.7" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <text x="829" y="200" font-size="19" fill="#5BD9FF" font-weight="bold">VL1</text>
+    <text x="951" y="200" font-size="19" fill="#FAF9F5" text-anchor="end">−21,00</text>
+    <text x="1045" y="200" font-size="19" fill="#FAF9F5" text-anchor="end">15,87</text>
+    <polyline fill="none" stroke="#FFD262" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="150.62,407.7 238.17,390.51 305.2,369.01 357.82,347.52 443.98,304.54 481.63,283.04 516.95,261.55 550.45,240.06 582.51,218.57 613.39,197.07 643.27,175.58 672.31,154.09 699.77,132.6"/>
+    <circle cx="150.62" cy="407.7" r="3.8" fill="#FFD262" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="238.17" cy="390.51" r="3.8" fill="#FFD262" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="305.2" cy="369.01" r="3.8" fill="#FFD262" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="357.82" cy="347.52" r="3.8" fill="#FFD262" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="443.98" cy="304.54" r="3.8" fill="#FFD262" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="481.63" cy="283.04" r="3.8" fill="#FFD262" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="516.95" cy="261.55" r="3.8" fill="#FFD262" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="550.45" cy="240.06" r="3.8" fill="#FFD262" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="582.51" cy="218.57" r="3.8" fill="#FFD262" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="613.39" cy="197.07" r="3.8" fill="#FFD262" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="643.27" cy="175.58" r="3.8" fill="#FFD262" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="672.31" cy="154.09" r="3.8" fill="#FFD262" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="699.77" cy="132.6" r="3.8" fill="#FFD262" stroke="#15191F" stroke-width="1.5"/>
+    <path d="M800 215 L1045 215" stroke="#333B46" stroke-width="1"/>
+    <path d="M802 235 L821 235" stroke="#FFD262" stroke-width="3.4"/>
+    <circle cx="811" cy="235" r="4.7" fill="#FFD262" stroke="#15191F" stroke-width="1.5"/>
+    <text x="829" y="241" font-size="19" fill="#FFD262" font-weight="bold">VL2</text>
+    <text x="951" y="241" font-size="19" fill="#FAF9F5" text-anchor="end">−20,43</text>
+    <text x="1045" y="241" font-size="19" fill="#FAF9F5" text-anchor="end">15,92</text>
+    <polyline fill="none" stroke="#EF98ED" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="161.93,407.7 248.55,390.51 314.84,369.01 366.86,347.52 451.98,304.54 489.16,283.04 524.02,261.55 557.09,240.06 588.72,218.57 619.17,197.07 648.63,175.58 677.26,154.09 704.91,132.6"/>
+    <circle cx="161.93" cy="407.7" r="3.8" fill="#EF98ED" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="248.55" cy="390.51" r="3.8" fill="#EF98ED" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="314.84" cy="369.01" r="3.8" fill="#EF98ED" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="366.86" cy="347.52" r="3.8" fill="#EF98ED" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="451.98" cy="304.54" r="3.8" fill="#EF98ED" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="489.16" cy="283.04" r="3.8" fill="#EF98ED" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="524.02" cy="261.55" r="3.8" fill="#EF98ED" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="557.09" cy="240.06" r="3.8" fill="#EF98ED" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="588.72" cy="218.57" r="3.8" fill="#EF98ED" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="619.17" cy="197.07" r="3.8" fill="#EF98ED" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="648.63" cy="175.58" r="3.8" fill="#EF98ED" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="677.26" cy="154.09" r="3.8" fill="#EF98ED" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="704.91" cy="132.6" r="3.8" fill="#EF98ED" stroke="#15191F" stroke-width="1.5"/>
+    <path d="M800 256 L1045 256" stroke="#333B46" stroke-width="1"/>
+    <path d="M802 276 L821 276" stroke="#EF98ED" stroke-width="3.4"/>
+    <circle cx="811" cy="276" r="4.7" fill="#EF98ED" stroke="#15191F" stroke-width="1.5"/>
+    <text x="829" y="282" font-size="19" fill="#EF98ED" font-weight="bold">VL3</text>
+    <text x="951" y="282" font-size="19" fill="#FAF9F5" text-anchor="end">−20,22</text>
+    <text x="1045" y="282" font-size="19" fill="#FAF9F5" text-anchor="end">15,92</text>
+    <polyline fill="none" stroke="#76DEAC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="173.27,407.7 258.98,390.51 324.55,369.01 375.99,347.52 460.11,304.54 496.84,283.04 531.26,261.55 563.9,240.06 595.12,218.57 625.16,197.07 654.22,175.58 682.45,154.09 709.97,132.6"/>
+    <circle cx="173.27" cy="407.7" r="3.8" fill="#76DEAC" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="258.98" cy="390.51" r="3.8" fill="#76DEAC" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="324.55" cy="369.01" r="3.8" fill="#76DEAC" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="375.99" cy="347.52" r="3.8" fill="#76DEAC" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="460.11" cy="304.54" r="3.8" fill="#76DEAC" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="496.84" cy="283.04" r="3.8" fill="#76DEAC" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="531.26" cy="261.55" r="3.8" fill="#76DEAC" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="563.9" cy="240.06" r="3.8" fill="#76DEAC" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="595.12" cy="218.57" r="3.8" fill="#76DEAC" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="625.16" cy="197.07" r="3.8" fill="#76DEAC" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="654.22" cy="175.58" r="3.8" fill="#76DEAC" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="682.45" cy="154.09" r="3.8" fill="#76DEAC" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="709.97" cy="132.6" r="3.8" fill="#76DEAC" stroke="#15191F" stroke-width="1.5"/>
+    <path d="M800 297 L1045 297" stroke="#333B46" stroke-width="1"/>
+    <path d="M802 317 L821 317" stroke="#76DEAC" stroke-width="3.4"/>
+    <circle cx="811" cy="317" r="4.7" fill="#76DEAC" stroke="#15191F" stroke-width="1.5"/>
+    <text x="829" y="323" font-size="19" fill="#76DEAC" font-weight="bold">VL4</text>
+    <text x="951" y="323" font-size="19" fill="#FAF9F5" text-anchor="end">−20,00</text>
+    <text x="1045" y="323" font-size="19" fill="#FAF9F5" text-anchor="end">15,95</text>
+    <path d="M800 340 L1045 340" stroke="#333B46" stroke-width="1"/>
+    <path d="M801 369 L839 369" stroke="#FAF9F5" stroke-width="2" stroke-dasharray="7 6"/>
+    <text x="850" y="375" font-size="18" fill="#FAF9F5">Прямая для VL1</text>
+    <text x="801" y="415" font-size="18" fill="#BBC4CF">Уставка</text>
+    <text x="1045" y="415" font-size="21" fill="#FAF9F5" font-weight="bold" text-anchor="end">32 мА</text>
+    <text x="801" y="452" font-size="18" fill="#BBC4CF">Предел</text>
+    <text x="1045" y="452" font-size="21" fill="#FAF9F5" font-weight="bold" text-anchor="end">65 мА</text>
+  </g>
+</svg>
