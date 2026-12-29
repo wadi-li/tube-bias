@@ -16,6 +16,8 @@ flowchart TB
   straps["Три перемычки GND / 3,3 В / Z"] -->|GPIO1…3| adc
   adc -->|SPI и DRDY| cpu["ESP32-C3 Super Mini"]
   pot["Уставка 5 мА…предел"] -->|ADC1| cpu
+  air["SHT41 · воздух и влажность"] -->|I²C 0x44| cpu
+  probes["TMP75 · трансформатор и два радиатора"] -->|I²C 0x48…0x4A| cpu
   cpu -->|I²C| dac["Четырёхканальный ЦАП"]
   dac --> hv["Каскады смещения −70…−5 В"]
   hv -->|Сетки| tube

@@ -3,7 +3,35 @@
 #include <stdio.h>
 #include <initializer_list>
 #include "src/adx.h"
+#include "src/climate.h"
+void testClimate(){
+  using namespace climate;
+  Readings sample;
+  for (auto value : sample.data) assert(value == missing);
+  uint8_t test[] = {0xbe, 0xef};
+  assert(crc8(test) == 0x92);
+  uint8_t air[] = {0x66,0x66,0,0x72,0xb0,0};
+  air[2] = crc8(air);
+  air[5] = crc8(air+3);
+  sample.updateAir(air);
+  assert(sample.data[Air] == 2500 && abs(sample.data[Humidity]-5000) < 2);
+  assert(abs(sample.data[DewPoint]-1385) < 4);
+  assert(isnan(dewPoint(25,0)) && isnan(dewPoint(65,40)));
+  air[5] ^= 1;
+  sample.updateAir(air);
+  assert(sample.data[Air] == missing && sample.data[Humidity] == missing);
+  assert(sample.data[DewPoint] == missing && sample.data[MaxAir] == 2500);
+  uint8_t positive[] = {0x32,0x80}, negative[] = {0xf5,0xe0};
+  sample.updateSurface(0,positive);
+  sample.updateSurface(1,negative);
+  sample.updateSurface(2,positive);
+  sample.updateSurface(2,nullptr);
+  assert(sample.data[Transformer] == 5050 && sample.data[Left] == -1013);
+  assert(sample.data[Right] == missing && sample.data[MaxRight] == 5050);
+}
+
 int main(){
+ testClimate();
  uint8_t frame[27]={0xc0,0,0,0x18,0,0};
  float currents[4],rails[4];
  frame[15]=0x20;frame[18]=0xe0;frame[21]=0x80;frame[24]=0x10;

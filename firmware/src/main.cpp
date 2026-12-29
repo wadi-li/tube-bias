@@ -7,10 +7,13 @@
 #include <WiFiUdp.h>
 #include <NimBLEDevice.h>
 #include "control.h"
+#include "climate_bus.h"
 #include "adx.h"
 #include "message.h"
 
 Controller a;
+climate::Monitor environment;
+NimBLECharacteristic *climateValue;
 Adafruit_ST7735 lcd(2,8,-1);
 constexpr int mutePin=9,servicePin=20,failurePin=21;
 uint32_t startTime,lastTick,shown;
@@ -49,6 +52,10 @@ void maintenance(){
   if(!strcmp(line,"STATUS")){
     Serial.printf("cycles=%llu starts=%llu hours=",history.cycles,history.starts);
     for(auto x:history.seconds)Serial.printf(" %.4f",x/3600.);
+    Serial.println();
+  }else if(!strcmp(line,"CLIMATE")){
+    Serial.print("CLIMATE=");
+    for (auto reading : environment.readings.data) Serial.printf(" %d", reading);
     Serial.println();
   }else if(!strcmp(line,"VOLTS")){
     Serial.printf("ADC_V=%.6f %.6f %.6f %.6f\n",volts[0],volts[1],volts[2],volts[3]);
@@ -122,16 +129,20 @@ void setup(){
   auto svc=server->createService("ac474800-6852-4171-8b9c-0872f90b0001");
   value=svc->createCharacteristic("ac474800-6852-4171-8b9c-0872f90b0002",NIMBLE_PROPERTY::READ|NIMBLE_PROPERTY::NOTIFY);
   voltageValue=svc->createCharacteristic("ac474800-6852-4171-8b9c-0872f90b0003",NIMBLE_PROPERTY::READ|NIMBLE_PROPERTY::NOTIFY);
+  climateValue = svc->createCharacteristic("ac474800-6852-4171-8b9c-0872f90b0004",
+                                            NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::NOTIFY);
   svc->start();server->advertiseOnDisconnect(true);NimBLEDevice::startAdvertising();
   startTime=millis();
 }
 
 
 bool savePass(){
-  uint32_t meta[]={1,(uint32_t)mode,(uint32_t)a.limit,(uint32_t)a.pass,(uint32_t)a.state};
+  uint32_t meta[]={2,(uint32_t)mode,(uint32_t)a.limit,(uint32_t)a.pass,(uint32_t)a.state};
   bool ok=logFile.write((uint8_t*)meta,sizeof meta)==sizeof meta &&
     logFile.write((uint8_t*)&a.target,4)==4 &&
-    logFile.write((uint8_t*)&a.data,sizeof a.data)==sizeof a.data;
+    logFile.write((uint8_t*)&a.data,sizeof a.data)==sizeof a.data &&
+    logFile.write((uint8_t*)environment.readings.data, sizeof environment.readings.data)
+      == sizeof environment.readings.data;
   logFile.flush();
   return ok&&!logFile.getWriteError();
 }
@@ -151,10 +162,33 @@ void graph(){
       lcd.drawLine(px(u[j-1]),py(j-1),px(u[j]),py(j),colors[c]);
   }
 }
+void reportClimate(uint32_t t) {
+  const char *labels[] = {"AIR", "RH", "DEW", "TR", "L", "R"};
+  int field = (t / 2000) % 6;
+  auto &values = environment.readings.data;
+  lcd.setCursor(31,84);
+  lcd.setTextColor(0xA69F,0);
+  if (values[field] == climate::missing) {
+    lcd.printf("%-3s   --  ", labels[field]);
+  } else {
+    lcd.printf("%-3s %5.1f%c", labels[field], values[field] / 100.f,
+               field == climate::Humidity ? '%' : 'C');
+  }
+
+  auto bytes = reinterpret_cast<uint8_t*>(values);
+  climateValue->setValue(bytes, sizeof values);
+  climateValue->notify();
+  udp.beginPacket(IPAddress(192,168,4,255),4212);
+  udp.write(bytes, sizeof values);
+  udp.endPacket();
+}
+
 void report(uint32_t t){
   const char *names[]={"WARM","SCAN","SET","TRIM","BACK","RUN","FAULT","LOAD","SAFE"};
   lcd.setTextSize(1);lcd.setTextColor(0xffff,0);
   lcd.setCursor(0,84);lcd.printf("-70V              -5V");
+  reportClimate(t);
+  lcd.setTextColor(0xffff,0);
   lcd.setCursor(0,95);lcd.printf("%-5s %3lus %5.1fmA  ",names[a.state],(unsigned long)(t/1000),a.target);
   lcd.setCursor(0,105);lcd.print("N  U1V   UwV  NL%  mA");
   uint16_t colors[]={0x07ff,0xffe0,0xf81f,0x07e0};
@@ -211,5 +245,6 @@ void loop(){
     checkpoint=millis();
   }
   signals();
+  environment.poll(millis());
   if(t-shown>=500){report(t);shown=t;}
 }
