@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101011">
+  <title>TubeBias — настройка тока покоя лампового усилителя</title>
+  <meta name="description" content="Контроллер на ESP32-C3 для ламповых стереоусилителей. Автоматическая калибровка тока покоя двух или четырёх ламп, графики и учёт наработки.">
+  <link rel="icon" href="assets/tube.svg">
+  <link rel="preload" href="assets/angle.webp" as="image">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell header-row">
+      <a class="brand" href="#overview" aria-label="TubeBias, к началу"><img src="assets/tube.svg" alt="" width="34" height="44">TubeBias</a>
+      <nav id="nav" aria-label="Разделы сайта">
+        <a href="#overview" aria-current="location">Обзор</a>
+        <a href="#calibration">Калибровка</a>
+        <a href="#specs">Характеристики</a>
+        <a href="#docs">Документация</a>
+      </nav>
+      <a class="github" href="https://github.com/wadi-li/tube-bias"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.56v-2.2c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.97.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.72 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.12-3.07 0 0 .98-.31 3.19 1.19a11.07 11.07 0 0 1 5.8 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.59.24 2.77.12 3.07.75.81 1.2 1.84 1.2 3.11 0 4.44-2.72 5.42-5.3 5.72.42.35.79 1.05.79 2.13v3.23c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7Z"/></svg>GitHub<svg class="icon out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 17h20"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="overview" aria-labelledby="brand-title">
+      <div class="shell hero-body">
+        <div class="intro">
+          <p class="kicker">Контроллер смещения</p>
+          <h1 id="brand-title">Tube<span>Bias</span></h1>
+          <p class="summary">Автоматическая настройка тока покоя для ламповых усилителей.</p>
+          <p class="detail">При включении TubeBias подбирает смещение для каждой лампы и сохраняет рабочие точки для следующего запуска.</p>
+          <div class="actions">
+            <button type="button" class="watch" data-film><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 4c0-1.24 1.25-1.93 2.3-1.32l13 8a1.54 1.54 0 0 1 0 2.64l-13 8C6.25 21.93 5 21.24 5 20Z"/></svg>Смотреть видео <span>0:30</span></button>
+            <a class="go" href="#calibration">Как это работает <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          </div>
+        </div>
+        <div class="gallery" aria-label="Ракурсы усилителя" role="region">
+          <button type="button" id="enlarge" aria-label="Увеличить изображение усилителя">
+            <img id="product" src="assets/angle.webp" width="1672" height="941" alt="Чёрный двухтактный усилитель с четырьмя EL34 и дисплеем TubeBias, вид в три четверти" fetchpriority="high">
+          </button>
+          <div class="gallery-controls">
+            <button class="round" data-direction="-1" aria-label="Предыдущий ракурс"><svg class="icon back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+            <div class="positions" aria-label="Выбрать ракурс" role="group">
+              <button data-index="0" aria-label="В три четверти" aria-pressed="true"></button>
+              <button data-index="1" aria-label="Спереди" aria-pressed="false"></button>
+              <button data-index="2" aria-label="Сверху" aria-pressed="false"></button>
+            </div>
+            <button class="round" data-direction="1" aria-label="Следующий ракурс"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+          </div>
+          <button class="zoom" aria-label="Открыть галерею на весь экран"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <div class="facts">
+      <dl class="shell">
+        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M8 2v3m4-3v3m4-3v3m-8 14v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3m14-8h3m-3 4h3m-3 4h3"/><rect x="9" y="9" width="6" height="6" rx=".7"/></svg>выходные лампы</dt><dd>2 или 4</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/><circle cx="12" cy="12" r="1"/></svg>допуск калибровки</dt><dd>±1 %</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h4l3-9 5 18 3-13 2 4h5"/></svg>смещение сетки</dt><dd>−70…−5 В</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 18a10 10 0 1 1 17.4 0M12 5v2m-7 5h2m10 0h2m-5.5 1L17 8M6 20h12"/><circle cx="12" cy="15" r="2"/></svg>время прогрева</dt><dd>60 с</dd></div>
+      </dl>
+    </div>
+    <section class="block shell story" id="calibration">
+      <div>
+        <p class="kicker">Калибровка</p>
+        <h2>От прогрева до звука</h2>
+        <div class="sequence">
+          <details name="stage" open>
+            <summary>Прогрев<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
+            <p>При включении контроллер отключает звук и задаёт смещение −70 В. Лампы прогреваются одну минуту.</p>
+          </details>
+          <details name="stage">
+            <summary>Измерение тока<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
+            <p>Смещение меняется со скоростью 2 В/с. Как только ток одной из ламп достигает 1 мА, скорость снижается до 1 В/с. Контроллер записывает смещение на каждом пороге тока и строит кривую для каждой лампы.</p>
+          </details>
+          <details name="stage">
+            <summary>Балансировка<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
+            <p>При уставке 50 мА ток каждой лампы должен удерживаться в пределах 49,5…50,5 мА в течение полусекунды. Если хотя бы один канал выходит за допуск ±1 %, контроллер корректирует смещение и повторяет проход.</p>
+          </details>
+          <details name="stage">
+            <summary>Повторный запуск<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
+            <p>После прогрева контроллер восстанавливает сохранённые смещения. Если все токи укладываются в ±2,5 % от уставки, включается звук. При большем отклонении калибровка повторяется.</p>
+          </details>
+        </div>
+      </div>
+      <figure class="display">
+        <button data-photo="assets/display.webp" aria-label="Увеличить изображение дисплея">
+          <img src="assets/display.webp" width="1536" height="1024" loading="lazy" alt="Дисплей с характеристиками четырёх ламп при уставке 50 мА">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+        </button>
+        <figcaption>Концепция дисплея в режиме RUN при уставке 50 мА.</figcaption>
+      </figure>
+    </section>
+    <section class="plots block">
+      <div class="shell">
+        <div class="section-top">
+          <div><p class="kicker">На программной модели</p>
+            <h2>Токи четырёх ламп</h2></div>
+          <div class="switch" role="group" aria-label="График калибровки">
+            <button data-chart="curves" aria-pressed="true">Характеристики</button>
+            <button data-chart="trim" aria-pressed="false">Коррекция</button>
+          </div>
+        </div>
+        <div class="plot-frame">
+          <button id="plot-zoom" data-photo="assets/curves.svg" aria-label="Открыть график крупно">
+            <img src="assets/curves.svg" alt="Катодный ток в зависимости от смещения четырёх ламп" width="1080" height="500" loading="lazy">
+          </button>
+          <div aria-live="polite">
+            <p class="test-data">32 мА</p>
+            <p id="explain">Для одного и того же тока каждой лампе нужно своё смещение. На втором проходе токи составили от 31,97 до 32,26 мА. Все четыре канала уложились в допуск ±1 %.</p>
+            <button class="go" id="view-chart"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg> Увеличить график</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="block shell specs" id="specs">
+      <div>
+        <p class="kicker">Характеристики</p>
+        <h2>Контроллер TubeBias</h2>
+        <p>Проект рассчитан на двухтактные и однотактные стереоусилители с фиксированным смещением, включая схемы с параллельными лампами.</p>
+        <p>Для обслуживания TubeBias хранит наработку каждой лампы и журнал калибровки. Датчики следят за нагревом трансформатора и радиаторов, температурой и влажностью внутри корпуса.</p>
+        <p class="notice">Стендовый прототип. Алгоритм проверен на программной модели. Высоковольтные каскады и независимая аппаратная защита требуют разработки и испытаний.</p>
+      </div>
+      <dl class="table">
+        <div><dt>Микроконтроллер</dt><dd>ESP32-C3 Super Mini</dd></div>
+        <div><dt>АЦП</dt><dd>ADX3228AQFP64 · 8 каналов, 24 бита</dd></div>
+        <div><dt>ЦАП стенда</dt><dd>DAC7574 · 4 канала, 12 бит</dd></div>
+        <div><dt>Измерение тока</dt><dd>Шунт 1 Ом в каждом катоде</dd></div>
+        <div><dt>Анодные напряжения</dt><dd>4 входа · до +410 В по проекту</dd></div>
+        <div><dt>Уставка тока</dt><dd>От 5 мА до предела 55…100 мА</dd></div>
+        <div><dt>Допуск при повторном пуске</dt><dd>±2,5 %</dd></div>
+        <div><dt>Термоконтроль</dt><dd>SHT41 и три TMP75</dd></div>
+        <div><dt>Телеметрия и сервис</dt><dd>Wi-Fi, Bluetooth LE, USB CDC</dd></div>
+      </dl>
+    </section>
+    <section class="block docs" id="docs">
+      <div class="shell">
+        <p class="kicker">Открытый проект</p>
+        <h2>Документация и прошивка</h2>
+        <div class="refs">
+          <a href="https://github.com/wadi-li/tube-bias/blob/main/TZ.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6"/></svg>Техническое задание<svg class="icon out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="https://github.com/wadi-li/tube-bias/blob/main/MERMAID.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="16" width="7" height="5" rx="1"/><rect x="15" y="16" width="7" height="5" rx="1"/><path d="M12 7v5m-6 4v-4h12v4"/></svg>Блок-схемы<svg class="icon out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="https://github.com/wadi-li/tube-bias/blob/main/BOM.csv"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h7l2 3h9v11Z"/></svg>Компоненты · CSV<svg class="icon out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="https://github.com/wadi-li/tube-bias/tree/main/firmware"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-5 6 5 6M17 6l5 6-5 6M14 4l-4 16"/></svg>Прошивка и сервис<svg class="icon out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div class="actions">
+          <a class="download" aria-label="Скачать весь проект TubeBias в архиве ZIP" href="https://github.com/wadi-li/tube-bias/archive/refs/heads/main.zip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg><span>Скачать<small>ZIP</small></span></a>
+          <a class="github" href="https://github.com/wadi-li/tube-bias#readme"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.56v-2.2c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.97.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.72 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.12-3.07 0 0 .98-.31 3.19 1.19a11.07 11.07 0 0 1 5.8 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.59.24 2.77.12 3.07.75.81 1.2 1.84 1.2 3.11 0 4.44-2.72 5.42-5.3 5.72.42.35.79 1.05.79 2.13v3.23c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7Z"/></svg>README<svg class="icon out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell"><a class="brand" href="#overview" aria-label="TubeBias, к началу"><img src="assets/tube.svg" alt="" width="34" height="44">TubeBias</a><span>Визуализация усилителя на четырёх EL34</span><a href="#overview">Наверх <svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></footer>
+  <dialog aria-label="Просмотр медиафайлов" id="viewer">
+    <button class="round dismiss" aria-label="Закрыть"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+    <video id="film" controls playsinline preload="none" poster="assets/poster.webp" src="assets/tubebias.mp4" hidden aria-label="Холодный старт и три прохода калибровки"></video>
+    <div id="still" hidden><img id="photo" alt=""></div>
+    <div class="caption">
+      <button class="round" data-direction="-1" aria-label="Предыдущий ракурс"><svg class="icon back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+      <span aria-live="polite" id="caption"></span>
+      <button class="round" data-direction="1" aria-label="Следующий ракурс"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
