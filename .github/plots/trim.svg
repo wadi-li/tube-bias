@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500" role="img" aria-labelledby="name description">
+  <title id="name">Коррекция тока первой лампы</title>
+  <desc id="description">Модель, первый проход. За 0,60 с ток VL1 входит в диапазон от 31,68 до 32,32 мА. В течение следующих 0,50 с он остаётся в допуске.</desc>
+  <rect width="1080" height="500" rx="20" fill="#15191F"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="36" y="52" font-size="30" fill="#FAF9F5" font-weight="bold">Коррекция тока первой лампы</text>
+    <text x="1044" y="51" font-size="16" fill="#ECCA92" font-weight="bold" text-anchor="end" letter-spacing="1.5">МОДЕЛЬ   /   ПРОХОД 1</text>
+    <path d="M36 77 L1044 77" stroke="#333B46" stroke-width="1.5"/>
+    <text x="36" y="108" font-size="18" fill="#BBC4CF">Катодный ток, мА</text>
+    <text x="417" y="480" font-size="18" fill="#BBC4CF" text-anchor="middle">Время с начала коррекции, с</text>
+    <path d="M770 100 L770 463" stroke="#333B46" stroke-width="1.5"/>
+    <rect x="100" y="341.42" width="634" height="51.92" fill="#284338"/>
+    <path d="M100 124 L100 412" stroke="#333B46" stroke-width="1.1"/>
+    <text x="100" y="441" font-size="18" fill="#BBC4CF" text-anchor="middle">0</text>
+    <path d="M215.27 124 L215.27 412" stroke="#333B46" stroke-width="1.1"/>
+    <text x="215.27" y="441" font-size="18" fill="#BBC4CF" text-anchor="middle">0,2</text>
+    <path d="M330.55 124 L330.55 412" stroke="#333B46" stroke-width="1.1"/>
+    <text x="330.55" y="441" font-size="18" fill="#BBC4CF" text-anchor="middle">0,4</text>
+    <path d="M445.82 124 L445.82 412" stroke="#A9D2B2" stroke-width="1.1" stroke-dasharray="4 5"/>
+    <text x="445.82" y="441" font-size="18" fill="#A9D2B2" text-anchor="middle">0,6</text>
+    <path d="M561.09 124 L561.09 412" stroke="#333B46" stroke-width="1.1"/>
+    <text x="561.09" y="441" font-size="18" fill="#BBC4CF" text-anchor="middle">0,8</text>
+    <path d="M676.36 124 L676.36 412" stroke="#333B46" stroke-width="1.1"/>
+    <text x="676.36" y="441" font-size="18" fill="#BBC4CF" text-anchor="middle">1,0</text>
+    <path d="M734 124 L734 412" stroke="#333B46" stroke-width="1.1"/>
+    <text x="734" y="441" font-size="18" fill="#BBC4CF" text-anchor="middle">1,1</text>
+    <path d="M100 393.34 L734 393.34" stroke="#74AE8B" stroke-width="1.2"/>
+    <text x="87" y="399.34" font-size="18" fill="#A9D2B2" text-anchor="end">31,68</text>
+    <path d="M100 367.38 L734 367.38" stroke="#97A9B6" stroke-width="1.2" stroke-dasharray="5 5"/>
+    <text x="87" y="373.38" font-size="18" fill="#FAF9F5" font-weight="bold" text-anchor="end">32</text>
+    <path d="M100 341.42 L734 341.42" stroke="#74AE8B" stroke-width="1.2"/>
+    <text x="87" y="347.42" font-size="18" fill="#A9D2B2" text-anchor="end">32,32</text>
+    <path d="M100 286.25 L734 286.25" stroke="#333B46" stroke-width="1.2"/>
+    <text x="87" y="292.25" font-size="18" fill="#BBC4CF" text-anchor="end">33</text>
+    <path d="M100 205.13 L734 205.13" stroke="#333B46" stroke-width="1.2"/>
+    <text x="87" y="211.13" font-size="18" fill="#BBC4CF" text-anchor="end">34</text>
+    <path d="M100 124 L734 124" stroke="#333B46" stroke-width="1.2"/>
+    <text x="87" y="130" font-size="18" fill="#BBC4CF" text-anchor="end">35</text>
+    <path d="M100 124 L100 412" stroke="#657181" stroke-width="1.4"/>
+    <path d="M100 412 L734 412" stroke="#657181" stroke-width="1.4"/>
+    <polyline fill="none" stroke="#5BD9FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="100,159.14 111.53,158.55 123.05,165.34 134.58,172.05 146.11,178.59 157.64,185.15 169.16,191.69 180.69,198.23 192.22,204.76 203.75,211.29 215.27,217.8 226.8,224.31 238.33,230.82 249.85,237.31 261.38,243.8 272.91,250.28 284.44,256.75 295.96,263.22 307.49,269.68 319.02,276.13 330.55,282.58 342.07,289.01 353.6,295.44 365.13,301.87 376.65,308.28 388.18,314.69 399.71,320.94 411.24,327.34 422.76,333.73 434.29,340.11 445.82,346.48 457.35,346.34 468.87,346.36 480.4,346.35 491.93,346.36 503.45,346.36 514.98,346.36 526.51,346.36 538.04,346.36 549.56,346.36 561.09,346.36 572.62,346.36 584.15,346.36 595.67,346.36 607.2,346.36 618.73,346.36 630.25,346.36 641.78,346.36 653.31,346.36 664.84,346.36 676.36,346.36 687.89,346.36 699.42,346.36 710.95,346.36 722.47,346.36 734,346.36"/>
+    <circle cx="100" cy="159.14" r="6" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="445.82" cy="346.48" r="6" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <circle cx="734" cy="346.36" r="6" fill="#5BD9FF" stroke="#15191F" stroke-width="1.5"/>
+    <path d="M445.82 241.63 L734 241.63" stroke="#A9D2B2" stroke-width="1.7"/>
+    <path d="M445.82 235.63 L445.82 247.63" stroke="#A9D2B2" stroke-width="1.8"/>
+    <path d="M734 235.63 L734 247.63" stroke="#A9D2B2" stroke-width="1.8"/>
+    <text x="589.91" y="225.63" font-size="19" fill="#A9D2B2" font-weight="bold" text-anchor="middle">0,50 с в допуске</text>
+    <text x="589.91" y="275.63" font-size="17" fill="#BBC4CF" text-anchor="middle">Проверка всех каналов</text>
+    <text x="800" y="119" font-size="16" fill="#ECCA92" font-weight="bold" letter-spacing="1.5">ТОК ЛАМПЫ VL1</text>
+    <text x="800" y="164" font-size="18" fill="#BBC4CF">Начало коррекции</text>
+    <text x="800" y="200" font-size="30" fill="#5BD9FF" font-weight="bold">34,57 мА</text>
+    <text x="800" y="242" font-size="18" fill="#BBC4CF">Конец коррекции</text>
+    <text x="800" y="278" font-size="30" fill="#5BD9FF" font-weight="bold">32,26 мА</text>
+    <path d="M800 306 L1045 306" stroke="#333B46" stroke-width="1"/>
+    <text x="800" y="346" font-size="19" fill="#A9D2B2" font-weight="bold">Допуск ±1 %</text>
+    <text x="800" y="379" font-size="22" fill="#FAF9F5" font-weight="bold">31,68…32,32 мА</text>
+    <text x="800" y="423" font-size="18" fill="#BBC4CF">Скорость изменения</text>
+    <text x="800" y="452" font-size="18" fill="#FAF9F5">смещения  0,5 В/с</text>
+  </g>
+</svg>
