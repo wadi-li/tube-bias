@@ -1,0 +1,9 @@
+.venv/
+*.log
+.pio/
+*.exe
+*.obj
+*.pdb
+/datasheets/*.pdf
+__pycache__/
+*.pyc
